@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fixed App</title>
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <h1 id="title">My App</h1>
+
+    <!-- ✅ Fixed: Added missing closing quote for id -->
+    <button id="btn" onclick="handleClick()">Click Me</button>
+
+    <!-- ✅ Fixed: Changed outer <p> to <div> (divs cannot be children of p tags) -->
+    <div>
+        <div>This is now valid nesting</div>
+    </div>
+
+    <!-- ✅ Fixed: Added missing closing </li> tag -->
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+</body>
+</html>
+### Key Changes Made:
+1.  **Button Tag:** Added the missing `"` after `id="btn"`. Without this, the browser interprets `onclick="handleClick()"` as part of the ID string.
+2.  **Invalid Nesting:** Changed the outer `<p>` tag to a `<div>`. In HTML specification, a `<p>` tag cannot contain "block-level" elements like `<div>`. If you place a `div` inside a `p`, browsers will automatically close the paragraph before the div starts, leading to broken layouts.
+3.  **List Items:** Added the closing `</li>` tag to the first list item for well-formed, clean code.
